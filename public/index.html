@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      body {
+        padding: 0px;
+        margin: 0px;
+        background-color: #1b1b2f;
+        color: #f1f1f1;
+      }
+      .container {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+   
+        height: 100vh;
+      }
+      .forms {
+        display: flex;
+        flex-direction: column;
+        
+      }
+      .create_div{
+        flex: 1;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .join_div{
+        flex: 1;
+
+           display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .messages {
+
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+      }
+      .display_message{
+        height: 600px;
+        width: 90%;
+        background-color: #2e3047;
+        border-radius: 50px;
+        display: flex;
+        justify-content: center;
+        
+      }
+
+      .send_message button{
+        width: 110px;
+        height: 37px;
+        background-color: rgb(194, 189, 189);
+        border: 1px solid gray;
+      }
+      .default{
+   
+        height: 240px;
+        width: 400px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 20px;
+        background-color: #27293d;
+        font-weight: bold;
+        font-size: 30px;
+        box-shadow: 3px 3px 3px black;
+      }
+      input{
+        width: 180px;
+        height: 30px;
+        border-radius: 10px;
+        border: none;
+        background-color: #35374a;
+        padding-left: 10px;
+   
+      }
+      button{
+        width: 130px;
+        border: 15px;
+        height: 30px;
+      
+        border-radius: 10px;
+        background-color: #8e44ad;
+      }
+      button:hover{
+        background-color: #9b59b6;
+        color: white;
+        border-radius: 10px;
+       
+        
+      }
+ 
+      .send:hover{
+                background-color: #9b59b6;
+        color: white;
+        border-radius: 10px;
+      }
+      ul{
+
+        width: 570px;
+        list-style-type: none;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+       padding-top: 10px;
+      }
+      li{
+        height: 20px;
+
+        margin-bottom: 5px;
+        width: 560px;
+        margin-right: 38px;
+      }
+      .room_input{
+        background-color: #35374a;
+        width: 100px;
+      }
+      .messages_input{
+        background-color: #35374a;
+        width: 430px;
+      }
+      .send_message{
+        margin-top: 10px;
+      }
+      .note{
+        position: fixed;
+        width: 600px;
+        height: 600px;
+          top: 50%;
+
+        
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: linear-gradient(135deg, #1c0d28, #221932);
+  border: 5px solid whitesmoke;
+  display: none;
+      
+  justify-content: center;
+    
+      }
+      .close{
+        background-color: red;
+        position: absolute;
+
+        width: 40px;
+        height: 40px;
+        border-radius: 20px;
+        right: -22px;
+        top: -17px;
+        border: 2px solid whitesmoke;
+      }
+      .close:hover{
+        background-color: rgb(56, 20, 20);
+         border-radius: 20px;
+      }
+      .send_button{
+            background-color: #8e44ad;
+      }
+      .Tutorial{
+        font-size: larger;
+        font-weight: bold;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 15px;
+        border: 2px solid whitesmoke;
+        width: 100px;
+        height: 50px;
+        position: relative;
+        top: 10px;
+        left: 10px;
+      }
+      .Tutorial:hover{
+        background-color: whitesmoke;
+        color: #1b1b2f;
+      }
+      .images{
+        display: flex;
+        align-items: center;
+        justify-content: center;
+  
+        height: 80%;
+        position: relative;
+        top: 10px;
+     
+        width: 93%;
+       
+     
+      }
+      .left{
+        position: absolute;
+        border: 2;
+        bottom: 30px;
+        left: 240px;
+        height: 40px;
+        width: 40px;
+        font-weight: bolder;
+        font-size: larger;
+        color: rgb(172, 168, 168);
+        border: 2px solid rgb(111, 108, 108);
+              display: flex;
+        align-items: center;
+        justify-content: center;
+       
+      }
+      .right{
+        position: absolute;
+        bottom: 30px;
+        right: 240px;
+                height: 40px;
+        width: 40px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: bolder;
+        font-size: larger;
+        color: rgb(172, 168, 168);
+         border: 2px solid rgb(111, 108, 108);
+      }
+      .right:hover,.left:hover{
+        background-color: #3c3c4b;
+        color: whitesmoke;
+      }
+      img{
+       width: 100%;
+  height: 50%;
+  object-fit: 100% 100%;
+        margin-left: 10px;
+        margin-right: 10px;
+        border: 1px solid whitesmoke;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="note">
+      <button class="close">x</button>
+      <div class="images">
+        <img src="/1.png" alt="">
+      </div>
+      <div class="left"><</div>
+      <div class="right">></div>
+    </div>
+    </div>
+    <!--container-->
+    <div class="container">
+         <!--forms-->
+        
+      <div class="forms">
+        <div class="Tutorial">Tutorial</div>
+         <!--create div-->
+        <div class="create_div">
+          <form class="create default">
+            Create
+            <input class="create_room_name" type="text" name="" id="" placeholder="Enter Room Name" />
+            <input class="create_room_password" type="text" name="" id="" placeholder="Enter Room Password"/>
+            <button class="submit_create" type="submit">Create</button>
+          </form>
+        </div>
+         <!--login div-->
+        <div class="join_div">
+          <form class="join default">
+            Join
+            <input class="join_room_name" type="text" name="" id="" placeholder="Enter Room Name"/>
+            <input class="join_room_password" type="text" name="" id="" placeholder="Enter Room Password"/>
+            <button class="submit_join" type="submit">Join</button>
+          </form>
+        </div>
+      </div>
+      <div class="messages">
+        <div class="display_message">
+            <ul class="table_list">
+
+
+</ul>
+
+        </div>
+
+            <form  class="send_message">
+                 <input class="room_input" type="text" name="" id="" placeholder="room">
+            <input class="messages_input" type="text" name="" id="" placeholder="messages">
+            <button class="send_button" type="submit">Send</button>
+            </form>
+
+  
+
+  
+      </div>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script>
+        const socket=io();
+        //forms
+        const create=document.querySelector('.create');
+        const join=document.querySelector('.join');
+        const send_message=document.querySelector('.send_message');
+        const table_list=document.querySelector('.table_list');
+        const close=document.querySelector('.close');
+        const note=document.querySelector('.note');
+        const Tutorial=document.querySelector('.Tutorial');
+        const left=document.querySelector('.left');
+        const right=document.querySelector('.right');
+        let left_page=1;
+        let right_page=1;
+        const image=document.querySelector('img');
+        right.addEventListener('click',()=>{
+          if(right_page===5)
+        {
+          return
+        }
+        else
+        {
+          right_page++;
+          left_page++;
+          image.src=`/${right_page}.png`
+        }
+
+        })
+
+
+                left.addEventListener('click',()=>{
+          if(left_page===1)
+        {
+          return
+        }
+        else
+        {
+          left_page--;
+          right_page--;
+          image.src=`/${left_page}.png`
+        }
+
+        })
+
+        Tutorial.addEventListener('click',()=>{
+          note.style.display='block';
+        })
+
+        close.addEventListener('click',()=>{
+          note.style.display='none';
+        })
+
+
+        create.addEventListener('submit',(e)=>{
+            alert('cd')
+            e.preventDefault();
+            const create_room_name=document.querySelector('.create_room_name').value;
+            const create_room_password=document.querySelector('.create_room_password').value;
+            console.log(create_room_name,create_room_password)
+            socket.emit('create_room',{create_room_name,create_room_password})
+             
+        })
+        send_message.addEventListener('submit',(e)=>{
+            alert('cd')
+            e.preventDefault();
+            const room_input=document.querySelector('.room_input').value;
+            const messages_input=document.querySelector('.messages_input').value;
+            console.log(room_input,messages_input)
+            socket.emit('message_to_room',{room_input,messages_input})
+             
+        })
+
+         join.addEventListener('submit',(e)=>{
+            alert('cd')
+            e.preventDefault();
+            const join_room_name=document.querySelector('.join_room_name').value;
+            const join_room_password=document.querySelector('.join_room_password').value;
+            console.log(join_room_name,join_room_password)
+            socket.emit('join_room',{join_room_name,join_room_password})
+             
+        })
+        socket.on('roomMessage',(message)=>{
+            table_list.innerHTML+=`<li> ${message} <li>`
+            
+        })
+    </script>
+  </body>
+</html>
